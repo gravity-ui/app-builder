@@ -7,6 +7,10 @@ on:
 jobs:
   release:
     runs-on: ubuntu-latest
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Generate token
         id: generate-token
@@ -17,7 +21,6 @@ jobs:
       - uses: gravity-ui/release-action@v2
         with:
           github-token: ${{ steps.generate-token.outputs.token }}
-          npm-token: ${{ secrets.GRAVITY_UI_BOT_NPM_TOKEN }}
           node-version: 24
           package-manager: pnpm
           pnpm-version: 10.17.1

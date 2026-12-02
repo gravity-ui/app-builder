@@ -16,6 +16,9 @@ jobs:
   build:
     name: Release from ${{ github.ref_name }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Check version
         run: |
@@ -54,5 +57,3 @@ jobs:
           fi
       - name: Publish version
         run: pnpm publish --tag beta --access public --no-git-checks
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GRAVITY_UI_BOT_NPM_TOKEN }}
