@@ -143,6 +143,13 @@ async function buildDevServer(config: NormalizedServiceConfig) {
             stats: 'errors-warnings',
             etag: 'strong',
             cacheControl: 'no-cache',
+            headers(req) {
+                const {headers} = req;
+                // Both middlewares hash the range before checking If-Range and can send a partial 200.
+                if (headers['if-range']) {
+                    delete headers.range;
+                }
+            },
             outputFileSystem,
             writeToDisk: (target) => {
                 if (writeToDisk === true) {
