@@ -141,6 +141,8 @@ async function buildDevServer(config: NormalizedServiceConfig) {
         devMiddleware: {
             publicPath,
             stats: 'errors-warnings',
+            etag: 'strong',
+            cacheControl: 'no-cache',
             outputFileSystem,
             writeToDisk: (target) => {
                 if (writeToDisk === true) {
